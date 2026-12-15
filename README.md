@@ -17,8 +17,8 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 | 1 | Python basics, APIs, pip, virtual environments | ✅ Done |
 | 2 | LLM basics with Gemini: prompts, tokens, chat, streaming | ✅ Done |
 | 3 | Embeddings, cosine similarity, semantic search, in-memory mini RAG | ✅ Done |
-| 4 | Vector databases (ChromaDB) | ⏳ Next |
-| 5 | Full RAG: chat with your PDFs | |
+| 4 | Vector databases (ChromaDB): persistence, metadata filters, CRUD, RAG over files | ✅ Done |
+| 5 | Full RAG: chat with your PDFs | ⏳ Next |
 | 6 | Chunking strategies and metadata | |
 | 7 | Advanced retrieval: hybrid search, re-ranking | |
 | 8 | Evaluation | |
@@ -31,6 +31,7 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 stage1/   Python basics, HTTP APIs, keeping secrets in .env
 stage2/   Gemini API: first call, system prompts, tokens & cost, chat memory, streaming, grounded answers
 stage3/   Embeddings, cosine similarity, semantic vs keyword search, mini RAG pipeline
+stage4/   ChromaDB vector database: basics, persistence, metadata filters, update/delete, RAG over .txt files
 ```
 
 ## Setup (Windows / PowerShell)
@@ -51,8 +52,9 @@ Get a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.googl
 ```powershell
 python stage2\00_list_models.py          # check your key works
 python stage3\04_mini_rag_in_memory.py   # chat with the mini RAG
+python stage4\05_rag_with_chroma.py      # RAG over the .txt files in stage4\data, stored in ChromaDB
 ```
 
 ## Tech
 
-Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy
+Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB

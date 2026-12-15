@@ -1,0 +1,9 @@
+ACME Corp Travel Policy - Booking. All business travel must be booked through the company travel portal at least 7 days in advance, unless it is an emergency.
+
+ACME Corp Travel Policy - Flights. Economy class is used for flights under 6 hours. Business class is allowed for flights over 6 hours for managers and above.
+
+ACME Corp Travel Policy - Hotels. Hotel stays are reimbursed up to 5000 INR per night in metro cities (Mumbai, Delhi, Bengaluru, Chennai) and up to 3500 INR per night elsewhere.
+
+ACME Corp Travel Policy - Daily allowance. Employees receive a daily food allowance of 1200 INR while travelling for work.
+
+ACME Corp Travel Policy - Claims. Travel expenses must be submitted within 30 days of returning, with original receipts, through the finance portal.

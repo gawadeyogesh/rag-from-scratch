@@ -1,0 +1,9 @@
+ACME Corp IT Policy - Devices. Every employee receives a company laptop on joining. Laptops are replaced every 3 years. Personal laptops must not be used for company work.
+
+ACME Corp IT Policy - Passwords. Passwords must be at least 12 characters long and changed every 90 days. Multi-factor authentication is mandatory for email and VPN.
+
+ACME Corp IT Policy - Software. Only software from the approved company catalogue may be installed. Requests for new software go through the IT helpdesk portal.
+
+ACME Corp IT Policy - Lost devices. A lost or stolen laptop or phone must be reported to the IT helpdesk within 24 hours so it can be remotely locked.
+
+ACME Corp IT Policy - Exit. Laptops and ID cards must be returned to the IT department on the employee's last working day.
