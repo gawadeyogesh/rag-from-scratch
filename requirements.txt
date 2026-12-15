@@ -10,3 +10,6 @@ lancedb
 sqlite-vec
 psycopg[binary]
 pgvector
+# Stage 5 PDFs
+pypdf
+fpdf2

@@ -18,8 +18,8 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 | 2 | LLM basics with Gemini: prompts, tokens, chat, streaming | ✅ Done |
 | 3 | Embeddings, cosine similarity, semantic search, in-memory mini RAG | ✅ Done |
 | 4 | Vector databases: ChromaDB in depth + FAISS, Qdrant, LanceDB, SQLite-vec, pgvector compared | ✅ Done |
-| 5 | Full RAG: chat with your PDFs | ⏳ Next |
-| 6 | Chunking strategies and metadata | |
+| 5 | Full RAG: chat with your PDFs (page citations, re-indexing, follow-up questions, streaming) | ✅ Done |
+| 6 | Chunking strategies and metadata | ⏳ Next |
 | 7 | Advanced retrieval: hybrid search, re-ranking | |
 | 8 | Evaluation | |
 | 9 | Advanced RAG: agentic, graph, multi-modal | |
@@ -33,6 +33,7 @@ stage2/   Gemini API: first call, system prompts, tokens & cost, chat memory, st
 stage3/   Embeddings, cosine similarity, semantic vs keyword search, mini RAG pipeline
 stage4/   ChromaDB vector database: basics, persistence, metadata filters, update/delete, RAG over .txt files
 stage4/vector_databases/   The same RAG data in 7 vector databases, plus a comparison and a guide
+stage5/   Chat with your PDFs: PDF loading, chunking with overlap, smart re-indexing, query rewriting, cited streaming answers
 ```
 
 ## Setup (Windows / PowerShell)
@@ -55,10 +56,11 @@ python stage2\00_list_models.py          # check your key works
 python stage3\04_mini_rag_in_memory.py   # chat with the mini RAG
 python stage4\05_rag_with_chroma.py      # RAG over the .txt files in stage4\data, stored in ChromaDB
 python stage4\vector_databases\compare_all.py   # the same RAG in 7 vector databases
+python stage5\04_chat_with_pdfs.py       # chat with every PDF in stage5\pdfs (drop in your own!)
 ```
 
 The server databases (pgvector, Qdrant server) need Docker: `docker compose -f stage4\vector_databases\docker-compose.yml up -d`.
 
 ## Tech
 
-Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB · FAISS · Qdrant · LanceDB · sqlite-vec · PostgreSQL + pgvector · Docker
+Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB · FAISS · Qdrant · LanceDB · sqlite-vec · PostgreSQL + pgvector · Docker · pypdf
