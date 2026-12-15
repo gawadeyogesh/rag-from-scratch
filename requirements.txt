@@ -3,3 +3,10 @@ python-dotenv
 google-genai
 numpy
 chromadb
+# Stage 4 vector database comparison
+faiss-cpu
+qdrant-client
+lancedb
+sqlite-vec
+psycopg[binary]
+pgvector
