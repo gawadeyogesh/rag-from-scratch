@@ -15,7 +15,8 @@ if not os.getenv("GEMINI_API_KEY") and not os.getenv("GOOGLE_API_KEY"):
     sys.exit("No GEMINI_API_KEY found in D:\\RAG System\\.env")
 
 gemini = genai.Client()
-CHAT_MODELS = [os.getenv("GEMINI_MODEL", "gemini-3.6-flash"), "gemini-3.5-flash"]  # 2nd = backup if busy
+# Backups are used if a model is busy (503) or its free-tier daily quota is used up (429).
+CHAT_MODELS = [os.getenv("GEMINI_MODEL", "gemini-3.6-flash"), "gemini-3.5-flash", "gemini-3.1-flash-lite"]
 EMBED_MODEL = "gemini-embedding-001"
 EMBED_DIM = 768
 EMBED_BATCH = 50          # texts per embedding API call
@@ -65,8 +66,10 @@ def generate(prompt, system: str, stream: bool = False):
             chunks = gemini.models.generate_content_stream(model=model, contents=prompt, config=config)
             first = next(chunks)                     # errors appear on the first chunk
             return _stream_text(first, chunks)
-        except errors.ServerError as e:
-            last_error = e
+        except errors.APIError as e:
+            if e.code not in (429, 503):
+                raise
+            last_error = e                           # busy or out of quota -> next model
     raise last_error
 
 

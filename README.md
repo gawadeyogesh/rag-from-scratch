@@ -19,8 +19,8 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 | 3 | Embeddings, cosine similarity, semantic search, in-memory mini RAG | ✅ Done |
 | 4 | Vector databases: ChromaDB in depth + FAISS, Qdrant, LanceDB, SQLite-vec, pgvector compared | ✅ Done |
 | 5 | Full RAG: chat with your PDFs (page citations, re-indexing, follow-up questions, streaming) | ✅ Done |
-| 6 | Chunking strategies and metadata | ⏳ Next |
-| 7 | Advanced retrieval: hybrid search, re-ranking | |
+| 6 | Chunking strategies (6 compared and measured), metadata, parent-child retrieval | ✅ Done |
+| 7 | Advanced retrieval: hybrid search, re-ranking | ⏳ Next |
 | 8 | Evaluation | |
 | 9 | Advanced RAG: agentic, graph, multi-modal | |
 | 10 | Deployment | |
@@ -34,7 +34,10 @@ stage3/   Embeddings, cosine similarity, semantic vs keyword search, mini RAG pi
 stage4/   ChromaDB vector database: basics, persistence, metadata filters, update/delete, RAG over .txt files
 stage4/vector_databases/   The same RAG data in 7 vector databases, plus a comparison and a guide
 stage5/   Chat with your PDFs: PDF loading, chunking with overlap, smart re-indexing, query rewriting, cited streaming answers
+stage6/   Chunking strategies (fixed, recursive, sentences, markdown, contextual, semantic) with Hit@k/MRR, metadata, parent-child
 ```
+
+> **Gemini free tier limits:** about 20 chat requests per day per model, and 100 embedded texts per minute. The code retries embeddings automatically and switches to a backup chat model when one runs out of quota.
 
 ## Setup (Windows / PowerShell)
 
@@ -57,6 +60,7 @@ python stage3\04_mini_rag_in_memory.py   # chat with the mini RAG
 python stage4\05_rag_with_chroma.py      # RAG over the .txt files in stage4\data, stored in ChromaDB
 python stage4\vector_databases\compare_all.py   # the same RAG in 7 vector databases
 python stage5\04_chat_with_pdfs.py       # chat with every PDF in stage5\pdfs (drop in your own!)
+python stage6\02_compare_retrieval.py    # which chunking strategy retrieves best?
 ```
 
 The server databases (pgvector, Qdrant server) need Docker: `docker compose -f stage4\vector_databases\docker-compose.yml up -d`.

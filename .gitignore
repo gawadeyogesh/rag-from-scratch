@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 chroma_db/
 stage4/vector_databases/storage/
+embeddings_cache.json
