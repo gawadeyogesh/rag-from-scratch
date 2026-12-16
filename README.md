@@ -21,8 +21,8 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 | 5 | Full RAG: chat with your PDFs (page citations, re-indexing, follow-up questions, streaming) | ✅ Done |
 | 6 | Chunking strategies (6 compared and measured), metadata, parent-child retrieval | ✅ Done |
 | 7 | Advanced retrieval: BM25, hybrid search (RRF), re-ranking, query rewriting (multi-query, HyDE) | ✅ Done |
-| 8 | Evaluation | ⏳ Next |
-| 9 | Advanced RAG: agentic, graph, multi-modal | |
+| 8 | Evaluation: golden set, retrieval metrics, code checks, LLM-as-a-judge, testing the judge | ✅ Done |
+| 9 | Advanced RAG: agentic, graph, multi-modal | ⏳ Next |
 | 10 | Deployment | |
 
 ## Project structure
@@ -36,6 +36,7 @@ stage4/vector_databases/   The same RAG data in 7 vector databases, plus a compa
 stage5/   Chat with your PDFs: PDF loading, chunking with overlap, smart re-indexing, query rewriting, cited streaming answers
 stage6/   Chunking strategies (fixed, recursive, sentences, markdown, contextual, semantic) with Hit@k/MRR, metadata, parent-child
 stage7/   Advanced retrieval on an IT helpdesk KB: BM25 from scratch, hybrid search with RRF, local cross-encoder re-ranking, multi-query and HyDE, full pipeline chat
+stage8/   Evaluation of the Stage 7 RAG: golden set, Hit@k/Recall/Precision/MRR/nDCG, code checks, LLM judge (faithfulness, relevance, correctness), RAG vs closed book, planted-mistake judge test
 ```
 
 > **Gemini free tier limits:** about 20 chat requests per day per model, and 100 embedded texts per minute. The code retries embeddings automatically and switches to a backup chat model when one runs out of quota.
@@ -64,6 +65,8 @@ python stage5\04_chat_with_pdfs.py       # chat with every PDF in stage5\pdfs (d
 python stage6\02_compare_retrieval.py    # which chunking strategy retrieves best?
 python stage7\02_hybrid_search.py        # vector vs BM25 vs hybrid, measured
 python stage7\05_advanced_rag_chat.py    # rewrite -> hybrid search -> re-rank -> cited answer
+python stage8\02_generate_answers.py     # run the RAG on the golden set and save the answers
+python stage8\03_judge_answers.py        # score them: code checks + LLM judge
 ```
 
 The server databases (pgvector, Qdrant server) need Docker: `docker compose -f stage4\vector_databases\docker-compose.yml up -d`.

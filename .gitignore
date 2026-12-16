@@ -6,3 +6,4 @@ chroma_db/
 stage4/vector_databases/storage/
 embeddings_cache.json
 stage7/models/
+stage8/results/

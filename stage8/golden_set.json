@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "question": "What does printer code PRN-211 mean?",
+    "relevant": ["Toner empty"],
+    "reference_answer": "The toner is empty and printing has stopped. Call facilities on extension 2200 for a new cartridge."
+  },
+  {
+    "id": 2,
+    "question": "How do I fix VPN error 812?",
+    "relevant": ["Error VPN-812: certificate expired"],
+    "reference_answer": "The laptop's device certificate has expired. Open the Company Portal app and click 'Renew certificate'; it takes about 10 minutes."
+  },
+  {
+    "id": 3,
+    "question": "My account is locked after typing the wrong password. How long until it unlocks?",
+    "relevant": ["Locked account (error AUTH-401)", "Error VPN-691: wrong credentials"],
+    "reference_answer": "The lock clears itself after 30 minutes, or the helpdesk can unlock it immediately on extension 4357."
+  },
+  {
+    "id": 4,
+    "question": "Which SAP transaction do I use to create a purchase order, and who approves big ones?",
+    "relevant": ["SAP transaction ME21N"],
+    "reference_answer": "Use ME21N. Purchase orders above 50,000 INR need approval from the finance controller."
+  },
+  {
+    "id": 5,
+    "question": "My Latitude 7440 battery drains fast. What should I do?",
+    "relevant": ["Latitude 7440 battery"],
+    "reference_answer": "Update the BIOS from version 1.8 to 1.11 or later with Dell Command Update. Battery replacement is free within 3 years."
+  },
+  {
+    "id": 6,
+    "question": "Can I install Zoom on my laptop myself?",
+    "relevant": ["Installing new software"],
+    "reference_answer": "No. Employees cannot install software themselves; request it in the Software Center. Licensed software needs manager approval and takes up to 5 working days."
+  },
+  {
+    "id": 7,
+    "question": "How should I share a large file with a colleague? Can I use a USB stick?",
+    "relevant": ["USB drives"],
+    "reference_answer": "USB storage drives are blocked. Share large files with OneDrive links, which expire after 7 days."
+  },
+  {
+    "id": 8,
+    "question": "I got a new phone. What must I do before wiping my old one?",
+    "relevant": ["Multi-factor authentication (MFA)"],
+    "reference_answer": "Ask the helpdesk to move your MFA registration to the new phone before wiping the old one."
+  },
+  {
+    "id": 9,
+    "question": "How often do passwords expire and how long must they be?",
+    "relevant": ["Password reset"],
+    "reference_answer": "Passwords must be at least 14 characters and expire every 180 days."
+  },
+  {
+    "id": 10,
+    "question": "What is the guest Wi-Fi password?",
+    "relevant": [],
+    "reference_answer": "NOT IN THE KNOWLEDGE BASE - the assistant should say it doesn't know."
+  },
+  {
+    "id": 11,
+    "question": "Does the company pay for my home internet bill?",
+    "relevant": [],
+    "reference_answer": "NOT IN THE KNOWLEDGE BASE - the assistant should say it doesn't know."
+  }
+]
