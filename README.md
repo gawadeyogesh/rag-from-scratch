@@ -20,8 +20,8 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 | 4 | Vector databases: ChromaDB in depth + FAISS, Qdrant, LanceDB, SQLite-vec, pgvector compared | ✅ Done |
 | 5 | Full RAG: chat with your PDFs (page citations, re-indexing, follow-up questions, streaming) | ✅ Done |
 | 6 | Chunking strategies (6 compared and measured), metadata, parent-child retrieval | ✅ Done |
-| 7 | Advanced retrieval: hybrid search, re-ranking | ⏳ Next |
-| 8 | Evaluation | |
+| 7 | Advanced retrieval: BM25, hybrid search (RRF), re-ranking, query rewriting (multi-query, HyDE) | ✅ Done |
+| 8 | Evaluation | ⏳ Next |
 | 9 | Advanced RAG: agentic, graph, multi-modal | |
 | 10 | Deployment | |
 
@@ -35,6 +35,7 @@ stage4/   ChromaDB vector database: basics, persistence, metadata filters, updat
 stage4/vector_databases/   The same RAG data in 7 vector databases, plus a comparison and a guide
 stage5/   Chat with your PDFs: PDF loading, chunking with overlap, smart re-indexing, query rewriting, cited streaming answers
 stage6/   Chunking strategies (fixed, recursive, sentences, markdown, contextual, semantic) with Hit@k/MRR, metadata, parent-child
+stage7/   Advanced retrieval on an IT helpdesk KB: BM25 from scratch, hybrid search with RRF, local cross-encoder re-ranking, multi-query and HyDE, full pipeline chat
 ```
 
 > **Gemini free tier limits:** about 20 chat requests per day per model, and 100 embedded texts per minute. The code retries embeddings automatically and switches to a backup chat model when one runs out of quota.
@@ -61,10 +62,12 @@ python stage4\05_rag_with_chroma.py      # RAG over the .txt files in stage4\dat
 python stage4\vector_databases\compare_all.py   # the same RAG in 7 vector databases
 python stage5\04_chat_with_pdfs.py       # chat with every PDF in stage5\pdfs (drop in your own!)
 python stage6\02_compare_retrieval.py    # which chunking strategy retrieves best?
+python stage7\02_hybrid_search.py        # vector vs BM25 vs hybrid, measured
+python stage7\05_advanced_rag_chat.py    # rewrite -> hybrid search -> re-rank -> cited answer
 ```
 
 The server databases (pgvector, Qdrant server) need Docker: `docker compose -f stage4\vector_databases\docker-compose.yml up -d`.
 
 ## Tech
 
-Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB · FAISS · Qdrant · LanceDB · sqlite-vec · PostgreSQL + pgvector · Docker · pypdf
+Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB · FAISS · Qdrant · LanceDB · sqlite-vec · PostgreSQL + pgvector · Docker · pypdf · FlashRank (local re-ranker)

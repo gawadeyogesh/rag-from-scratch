@@ -13,3 +13,5 @@ pgvector
 # Stage 5 PDFs
 pypdf
 fpdf2
+# Stage 7 re-ranking
+flashrank
