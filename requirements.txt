@@ -15,3 +15,6 @@ pypdf
 fpdf2
 # Stage 7 re-ranking
 flashrank
+# Stage 9 GraphRAG and images
+networkx
+pillow
