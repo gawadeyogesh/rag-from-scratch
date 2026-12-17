@@ -1,0 +1,13 @@
+# Only what the web service needs - pinned to exact versions, so the Docker image built
+# today and the one built in six months contain the same code (reproducible deployments).
+fastapi==0.168.1
+uvicorn==0.57.0
+google-genai==3.9.0
+numpy==2.5.5
+python-dotenv==1.2.4
+flashrank==0.2.10
+# flashrank's own dependencies, pinned too. Without these lines the Docker build installed a
+# newer "tokenizers" that flashrank cannot use (AttributeError: no 'enable_truncation').
+# Lesson: pin the packages your packages depend on, not just your own (pip freeze, uv lock).
+tokenizers==0.23.3
+onnxruntime==1.32.0

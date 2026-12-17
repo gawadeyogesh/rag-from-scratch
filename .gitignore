@@ -8,3 +8,5 @@ embeddings_cache.json
 stage7/models/
 stage8/results/
 stage9/cache/
+stage10/index/
+stage10/models/

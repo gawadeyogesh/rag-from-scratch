@@ -18,3 +18,7 @@ flashrank
 # Stage 9 GraphRAG and images
 networkx
 pillow
+# Stage 10 deployment
+fastapi
+uvicorn
+pytest

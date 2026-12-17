@@ -23,7 +23,7 @@ Question ──► Embed ──► Find similar chunks ──► Prompt = Questi
 | 7 | Advanced retrieval: BM25, hybrid search (RRF), re-ranking, query rewriting (multi-query, HyDE) | ✅ Done |
 | 8 | Evaluation: golden set, retrieval metrics, code checks, LLM-as-a-judge, testing the judge | ✅ Done |
 | 9 | Advanced RAG: agentic RAG (tool calling), GraphRAG (knowledge graph), multimodal RAG (images) | ✅ Done |
-| 10 | Deployment | ⏳ Next |
+| 10 | Deployment: FastAPI web service, chat page, streaming, caching, rate limiting, JSON logs, tests, Docker | ✅ Done |
 
 ## Project structure
 
@@ -38,6 +38,7 @@ stage6/   Chunking strategies (fixed, recursive, sentences, markdown, contextual
 stage7/   Advanced retrieval on an IT helpdesk KB: BM25 from scratch, hybrid search with RRF, local cross-encoder re-ranking, multi-query and HyDE, full pipeline chat
 stage8/   Evaluation of the Stage 7 RAG: golden set, Hit@k/Recall/Precision/MRR/nDCG, code checks, LLM judge (faithfulness, relevance, correctness), RAG vs closed book, planted-mistake judge test
 stage9/   Advanced RAG: an agent that decides when/what to search (Gemini function calling), GraphRAG with networkx, multimodal RAG over images
+stage10/  Deployment: the RAG as a FastAPI service with a chat page, streaming, cache, rate limit, API key, JSON logs, tests and Docker (see stage10/README.md)
 ```
 
 > **Gemini free tier limits:** about 20 chat requests per day per model, and 100 embedded texts per minute. The code retries embeddings automatically and switches to a backup chat model when one runs out of quota.
@@ -69,10 +70,14 @@ python stage7\05_advanced_rag_chat.py    # rewrite -> hybrid search -> re-rank -
 python stage8\02_generate_answers.py     # run the RAG on the golden set and save the answers
 python stage8\03_judge_answers.py        # score them: code checks + LLM judge
 python stage9\01_agentic_rag.py          # an agent that plans its own searches and tool calls
+python -m pytest stage10 -q              # Stage 10 tests (free, no API key needed)
+python -m uvicorn app.main:app --app-dir stage10 --port 8000   # the web service -> open http://localhost:8000
 ```
+
+Run the Stage 10 service in Docker: `docker compose -f stage10/docker-compose.yml up -d --build`.
 
 The server databases (pgvector, Qdrant server) need Docker: `docker compose -f stage4\vector_databases\docker-compose.yml up -d`.
 
 ## Tech
 
-Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB · FAISS · Qdrant · LanceDB · sqlite-vec · PostgreSQL + pgvector · Docker · pypdf · FlashRank (local re-ranker) · networkx · Pillow
+Python 3.12 · [google-genai](https://pypi.org/project/google-genai/) · `gemini-3.6-flash` (chat) · `gemini-embedding-001` (embeddings) · NumPy · ChromaDB · FAISS · Qdrant · LanceDB · sqlite-vec · PostgreSQL + pgvector · Docker · pypdf · FlashRank (local re-ranker) · networkx · Pillow · FastAPI · Uvicorn · pytest

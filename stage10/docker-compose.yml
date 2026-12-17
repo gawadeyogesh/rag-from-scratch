@@ -1,0 +1,22 @@
+# Start:  docker compose -f stage10/docker-compose.yml up -d --build
+# Logs:   docker compose -f stage10/docker-compose.yml logs -f
+# Stop:   docker compose -f stage10/docker-compose.yml down
+services:
+  rag-api:
+    build: .
+    image: rag-helpdesk-api:1.0
+    container_name: rag-helpdesk-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env                    # GEMINI_API_KEY comes from here; it is NOT baked into the image
+    environment:
+      RATE_LIMIT_PER_MINUTE: "10"
+      CACHE_TTL_SECONDS: "3600"
+      # APP_API_KEY: "choose-a-long-random-key"   # uncomment to require X-API-Key on /ask
+    volumes:
+      - rag-index:/app/index       # the vector index survives restarts and rebuilds
+    restart: unless-stopped
+
+volumes:
+  rag-index:
